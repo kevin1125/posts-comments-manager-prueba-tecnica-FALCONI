@@ -1,0 +1,70 @@
+<div class="container mt-4">
+
+  <h2>Posts</h2>
+
+  <input
+    type="text"
+    class="form-control mb-3"
+    placeholder="Buscar..."
+    (input)="onSearch($event)"
+  >
+
+  <a
+    routerLink="/create"
+    class="btn btn-primary mb-3"
+  >
+    Nuevo Post
+  </a>
+
+  <table class="table table-bordered">
+
+    <thead>
+      <tr>
+        <th>Título</th>
+        <th>Autor</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr
+        *ngFor="let post of filteredPosts()"
+      >
+
+        <td>{{ post.title }}</td>
+
+        <td>{{ post.author }}</td>
+
+       <td>
+
+  <a
+    [routerLink]="['/posts', post._id]"
+    class="btn btn-info btn-sm me-2"
+  >
+    Ver
+  </a>
+
+  <a
+    [routerLink]="['/edit', post._id]"
+    class="btn btn-warning btn-sm me-2"
+  >
+    Editar
+  </a>
+
+  <button
+    class="btn btn-danger btn-sm"
+    (click)="deletePost(post._id)"
+  >
+    Eliminar
+  </button>
+
+</td>
+
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</div>

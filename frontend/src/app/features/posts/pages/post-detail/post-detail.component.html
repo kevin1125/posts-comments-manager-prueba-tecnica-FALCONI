@@ -1,0 +1,90 @@
+<div class="container mt-4">
+
+  <div *ngIf="post">
+
+    <h2>{{ post.title }}</h2>
+
+    <p>{{ post.body }}</p>
+
+    <small>
+      Autor:
+      <strong>{{ post.author }}</strong>
+    </small>
+
+    <hr>
+
+    <h3>Comentarios</h3>
+
+    <div
+      class="card mb-2"
+      *ngFor="let comment of comments"
+    >
+
+      <div class="card-body">
+
+        <h6>{{ comment.name }}</h6>
+
+        <small>
+          {{ comment.email }}
+        </small>
+
+        <p>
+          {{ comment.body }}
+        </p>
+
+        <button
+          class="btn btn-danger btn-sm"
+          (click)="deleteComment(comment._id)"
+        >
+          Eliminar
+        </button>
+
+      </div>
+
+    </div>
+
+    <hr>
+
+    <h4>Nuevo Comentario</h4>
+
+    <div class="mb-2">
+
+      <input
+        class="form-control"
+        placeholder="Nombre"
+        [(ngModel)]="newComment.name"
+      >
+
+    </div>
+
+    <div class="mb-2">
+
+      <input
+        class="form-control"
+        placeholder="Correo"
+        [(ngModel)]="newComment.email"
+      >
+
+    </div>
+
+    <div class="mb-2">
+
+      <textarea
+        class="form-control"
+        rows="3"
+        placeholder="Comentario"
+        [(ngModel)]="newComment.body"
+      ></textarea>
+
+    </div>
+
+    <button
+      class="btn btn-primary"
+      (click)="saveComment()"
+    >
+      Guardar Comentario
+    </button>
+
+  </div>
+
+</div>
